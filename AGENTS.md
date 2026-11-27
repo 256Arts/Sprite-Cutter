@@ -21,7 +21,8 @@ When editing UI or image code, check whether a change needs to be mirrored acros
 - `CutterView.swift` — main view + `DropDelegate`. Handles drag-and-drop, file import (`.fileImporter`), and export (`.fileExporter` writing `[ImageDocument]`). Exported sprites are named `Sprite 1`, `Sprite 2`, …
 - `ImageDocument.swift` — `FileDocument` wrapper that serializes a single sprite to PNG.
 - `IntField.swift` — reusable numeric `TextField` (numpad, defaults invalid input to `1`).
-- `Sprite_CutterApp.swift` — `@main` app, window scene, menu/toolbar links, and an App Store event deep-link handler (`spritecutter/appstoreevent`).
+- `Sprite_CutterApp.swift` — `@main` app, window scene, menu/toolbar links, and an App Store event deep-link handler. Canonical link: `https://www.256arts.com/spritecutter/appstoreevent` (exact host + path; any other URL, including other paths on this domain, is ignored). Optional query items: `title` (decoded plain text shown in place of the generic "Event Intro" heading — never a localization key) and `destination` (one of the ids below, routed to with native navigation after the intro alert is dismissed). A malformed, duplicate, bare, or unrecognized `destination`/`title` falls back to the generic intro with no navigation. Visiting the link never mutates data or fires an action on its own. Supported `destination` ids:
+  - `import` — opens the spritesheet file importer (`CutterView`'s existing import sheet).
 - `App Intent/` — `CutSprites` (App Intent / Shortcuts action; reuses `Cutter`, caps input at 512×512px) and `SpriteCutterAppShortcutsProvider` (voice phrases).
 
 ## Key conventions

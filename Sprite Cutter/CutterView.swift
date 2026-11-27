@@ -11,7 +11,12 @@ struct CutterView: View, DropDelegate {
     #endif
     
     @State var cutter = Cutter(image: ScreenshotMode.demoSpritesheet) // nil unless launched with -screenshotMode
-    
+
+    /// Set by the App Store event link's `destination` query item. `CutterView` is the only
+    /// screen this app has, so the sole valid destination routes straight to its import sheet —
+    /// native navigation, never an automatic import.
+    var eventDestination: Binding<AppStoreEventDestination?> = .constant(nil)
+
     @State var showingImport = false
     @State var showingImportError = false
     @State var showingExport = false
@@ -122,6 +127,14 @@ struct CutterView: View, DropDelegate {
             #endif
         }
         .focusedSceneValue(\.showingImport, $showingImport)
+        .onChange(of: eventDestination.wrappedValue) { _, destination in
+            guard let destination else { return }
+            switch destination {
+            case .importSpritesheet:
+                showingImport = true
+            }
+            eventDestination.wrappedValue = nil // consumed; a repeat would reopen the sheet
+        }
         .fileImporter(isPresented: $showingImport, allowedContentTypes: [.image], onCompletion: { result in
             guard let url = try? result.get(), url.startAccessingSecurityScopedResource(), let image = CGImage.loading(contentsOf: url) else {
                 showingImportError = true
